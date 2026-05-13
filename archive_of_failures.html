@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Archive of Failures | Legends & Resilient Voices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { paper: '#FDFCF5', ink: '#1A1C20', gold: '#B68D40' },
+                    fontFamily: { serif: ['Playfair Display', 'serif'], sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FDFCF5; color: #1A1C20; }
+        .card-glow:hover { box-shadow: 0 25px 60px -20px rgba(182, 141, 64, 0.2); border-color: #B68D40; }
+        .giant-image { filter: grayscale(100%); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .giant-card:hover .giant-image { filter: grayscale(0%); transform: scale(1.03); }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #B68D40; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { motion, AnimatePresence } = window.Motion;
+
+        const giants = [
+            { 
+                name: "Sir Magdy Yacoub", 
+                title: "The Pioneer of the Impossible", 
+                achievement: "Professor of Cardiothoracic Surgery, Imperial College London",
+                quote: "Failure is just a stepping stone if your heart is in the right place.", 
+                img: "Magdy_Jacoub.jfif" 
+            },
+            { 
+                name: "Dr. Ahmed Zewail", 
+                title: "The Father of Femtochemistry", 
+                achievement: "Nobel Laureate in Chemistry",
+                quote: "The world won't give you anything unless you prove you're ready to take it.", 
+                img: "Ahmed_Zewail.JPG" 
+            }
+        ];
+
+        const initialFailures = [
+            { 
+                id: 1, name: "Yassin Ali", achievement: "IEEE Ambassador & Researcher", title: "The Door That Hurt My Eye", 
+                story: "On August 14, 2016, a simple accident changed my life. I closed a door too quickly, and the metal handle hit my right eye directly, causing permanent visual impairment. I lost my ability to play piano and Taekwondo, and for years, I hid from mirrors, haunted by the label 'one-eyed kid.' But during the pandemic, I found science. I built 'HealthMate' for Alzheimer's patients and represented Egypt internationally. The injury didn't end my life; it redirected it toward innovation.", 
+                lesson: "Limitations do not define people—stagnation does. The moments I thought were ruining my life were actually engineering my resilience.", country: "Egypt", img: "Yassin_Ali.png" 
+            },
+            { 
+                id: 2, name: "Maria Nour Ghachi", achievement: "UWC Scholar & Founder", title: "The Funding Barrier", 
+                story: "After being selected for Harvard MUN, I hit a concrete wall: financial barriers. My location and economic background felt like a hard limit on my potential. It was heartbreaking to realize that merit alone wasn't enough to cross borders. However, I didn't stop. I built 'OpportunityMap' to ensure no other student faces the same gaps, which eventually led to a full scholarship at UWC Red Cross Nordic.", 
+                lesson: "If the infrastructure for opportunity doesn't exist, you have to be the one to build the blueprints for everyone else.", country: "Algeria", img: "Maria nour Gachi.jfif" 
+            },
+            { 
+                id: 3, name: "Zeyad El-Saftawy", achievement: "ISEF Finalist & 3D Designer", title: "Preliminary Elimination", 
+                story: "I joined my first major scientific competition with high hopes, but I was eliminated in the very first preliminary round. The shock was immense—I questioned if I had fallen short. But I chose to say 'Alhamdulillah' and dive deeper into cell biology. This led to my cancer immunotherapy project, TUMIVAX, and reaching the national levels of ISEF.", 
+                lesson: "Acceptance is a superpower. Saying 'Alhamdulillah' with satisfaction allows you to move from the pain of rejection to the discipline of mastery.", country: "Egypt", img: "zeyad_elsaftwy.jpg" 
+            },
+            { 
+                id: 4, name: "Dr.TIM Liang", achievement: "Early-Career Quantitative Scientist", title: "The Deafening Silence", 
+                story: "Transitioning from academic research to industry felt like moving through a thick fog. I sent out over 100 applications and the silence was deafening. No signals, just rejection after rejection. I started questioning my entire career path. Eventually, a single connection led me to a career coach who helped me reframe my entire holistic skillset.", 
+                lesson: "Growth isn't always about becoming someone different. Sometimes it's about learning how to translate your worth for a world that doesn't yet speak your language.", country: "USA", img: "Timliang.jfif" 
+            }
+        ];
+
+        const Card = ({ data }) => {
+            const [isOpen, setIsOpen] = useState(false);
+            return (
+                <motion.div layout onClick={() => setIsOpen(!isOpen)}
+                    className="bg-white border border-gold/10 p-8 rounded-lg card-glow transition-all duration-500 cursor-pointer"
+                >
+                    <div className="flex gap-4 items-center mb-6">
+                        <img src={data.img} className="w-14 h-14 rounded-full object-cover border-2 border-gold/20" alt={data.name} />
+                        <div>
+                            <h4 className="font-bold text-ink text-sm uppercase tracking-tight">{data.name}</h4>
+                            <p className="text-[10px] text-gold font-medium uppercase tracking-widest">{data.achievement}</p>
+                        </div>
+                    </div>
+                    <h3 className="font-serif text-2xl mb-4 text-ink italic leading-tight">{data.title}</h3>
+                    <p className="text-zinc-500 leading-relaxed text-sm font-light">
+                        {isOpen ? data.story : data.story.substring(0, 120) + "..."}
+                    </p>
+                    <AnimatePresence>
+                        {isOpen && (
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-8 pt-8 border-t border-gold/10">
+                                <div className="bg-paper/50 p-6 rounded-lg border-l-4 border-gold shadow-inner">
+                                    <p className="text-[10px] text-gold uppercase font-bold mb-3 tracking-[0.2em]">The Essential Insight</p>
+                                    <p className="font-serif text-xl text-ink/90 leading-relaxed">"{data.lesson}"</p>
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </motion.div>
+            );
+        };
+
+        const App = () => {
+            const [shuffledCards, setShuffledCards] = useState([]);
+            useEffect(() => {
+                setShuffledCards([...initialFailures].sort(() => Math.random() - 0.5));
+            }, []);
+
+            return (
+                <div className="min-h-screen">
+                    <nav className="p-10 flex justify-between items-center text-[10px] tracking-[0.5em] font-bold uppercase text-gold">
+                        <div className="hover:opacity-70 cursor-pointer">The Unseen Lab</div>
+                        <div className="hidden md:block italic">A Global Scientific Initiative</div>
+                    </nav>
+
+                    <header className="px-6 py-20 text-center max-w-5xl mx-auto">
+                        <motion.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} 
+                            className="font-serif text-7xl md:text-9xl text-ink mb-10 tracking-tighter">
+                            Archive <span className="text-gold italic">of</span> Failures
+                        </motion.h1>
+                        <p className="text-zinc-400 text-xl font-light italic mb-12">
+                            A curated repository of the setbacks that engineered the world's greatest breakthroughs.
+                        </p>
+                        <div className="flex justify-center items-center gap-6">
+                            <div className="h-[1px] w-24 bg-gold/20"></div>
+                            <span className="text-[10px] text-gold tracking-widest font-bold">LEGENDS & VOICES</span>
+                            <div className="h-[1px] w-24 bg-gold/20"></div>
+                        </div>
+                    </header>
+
+                    {/* Legends Section */}
+                    <section className="bg-ink py-32 px-6 md:px-24 mb-32">
+                        <div className="max-w-6xl mx-auto text-center">
+                            <h2 className="text-gold text-[10px] tracking-[0.4em] uppercase font-bold mb-20">The Pillars of Resilience</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-32">
+                                {giants.map((giant, i) => (
+                                    <div key={i} className="giant-card group text-center">
+                                        <div className="overflow-hidden rounded-sm mb-10 shadow-2xl relative">
+                                            <img src={giant.img} className="giant-image w-full aspect-[4/5] object-cover" alt={giant.name} />
+                                            <div className="absolute inset-0 border-[15px] border-white/5 pointer-events-none"></div>
+                                        </div>
+                                        <h4 className="font-serif text-4xl mb-2 text-paper uppercase tracking-tighter">{giant.name}</h4>
+                                        <p className="text-xs text-gold tracking-[0.2em] uppercase mb-2">{giant.title}</p>
+                                        <p className="text-[10px] text-zinc-500 uppercase tracking-widest mb-6">{giant.achievement}</p>
+                                        <p className="text-paper/60 font-light italic text-xl px-4 leading-relaxed">"{giant.quote}"</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Gallery Section */}
+                    <section className="px-6 md:px-20 lg:px-40">
+                        <h2 className="text-ink font-serif text-center text-5xl mb-24 italic">The Resilient Voices</h2>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                            {shuffledCards.map((f) => <Card key={f.id} data={f} />)}
+                        </div>
+                    </section>
+
+                    <footer className="mt-40 p-20 bg-paper border-t border-gold/10 text-center">
+                        <p className="text-[10px] tracking-[0.6em] uppercase text-gold font-bold mb-4 italic">Radical Acceptance is an Engineering Skill.</p>
+                        <p className="text-[9px] text-zinc-400 tracking-widest uppercase">Spring 2026 Collection · Open Science Publication</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(<App />);
+    </script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</body>
+</html>
